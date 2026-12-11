@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A focused vanilla JavaScript to-do list for planning the next right thing." />
+    <title>Focus List | Task 2</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="app-card" aria-labelledby="page-title">
+        <header class="app-header">
+          <div>
+            <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> Your day, in focus</p>
+            <h1 id="page-title">Focus<span>List</span></h1>
+            <p class="subtitle">Make space for what matters next.</p>
+          </div>
+          <div class="date-block" aria-label="Today">
+            <span id="current-day">Monday</span>
+            <strong id="current-date">01 Jan 2026</strong>
+          </div>
+        </header>
+
+        <section class="progress-panel" aria-label="Task progress">
+          <div class="progress-copy">
+            <span id="progress-label">Your progress</span>
+            <strong id="progress-text">0 of 0 complete</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Task completion progress">
+            <span id="progress-bar"></span>
+          </div>
+        </section>
+
+        <form class="task-form" id="task-form">
+          <label class="sr-only" for="task-input">Add a new task</label>
+          <input id="task-input" name="task" type="text" maxlength="120" placeholder="What needs your attention?" autocomplete="off" required />
+          <button type="submit" class="add-button"><span aria-hidden="true">+</span> Add task</button>
+        </form>
+
+        <div class="toolbar">
+          <div class="filter-group" role="group" aria-label="Filter tasks">
+            <button type="button" class="filter-button is-active" data-filter="all">All <span id="all-count">0</span></button>
+            <button type="button" class="filter-button" data-filter="active">To do <span id="active-count">0</span></button>
+            <button type="button" class="filter-button" data-filter="completed">Done <span id="completed-count">0</span></button>
+          </div>
+          <button type="button" id="clear-completed" class="clear-button">Clear completed</button>
+        </div>
+
+        <section class="list-section" aria-labelledby="list-title">
+          <div class="list-heading">
+            <h2 id="list-title">Today’s list</h2>
+            <span class="list-rule" aria-hidden="true"></span>
+          </div>
+          <ul id="task-list" class="task-list" aria-live="polite"></ul>
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon" aria-hidden="true">✦</div>
+            <h3 id="empty-title">A clear start.</h3>
+            <p id="empty-copy">Add your first task and take one small step forward.</p>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <p><span class="footer-spark" aria-hidden="true">✦</span> Small steps become momentum.</p>
+          <p><kbd>Enter</kbd> to add <span aria-hidden="true">·</span> <kbd>Space</kbd> to complete</p>
+        </footer>
+      </section>
+      <p class="assignment-note">Vanilla JavaScript · DOM manipulation · Event handling</p>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>
